@@ -3,379 +3,816 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#f4f8f5">
   <meta name="description" content="Physiotherapy with Dr. Anjali Sagar Shinde in Thane. Find qualifications, clinic location, and contact information.">
   <title>Dr. Anjali Sagar Shinde | Physiotherapy</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #172b4d;
-      --ink-soft: #3a546c;
-      --muted: #667789;
-      --teal: #347b89;
-      --teal-dark: #245c68;
-      --aqua: #c7e4e8;
-      --mint: #eaf3f4;
-      --paper: #f7f9fa;
-      --white: #fff;
-      --line: #e0e7ec;
+      --ink: #16302a;
+      --ink-soft: #36544c;
+      --muted: #5f7a72;
+      --teal: #1a8a72;
+      --teal-dark: #126b59;
+      --teal-bright: #25a98c;
+      --teal-soft: #d8f0e7;
+      --teal-tint: #eaf7f2;
+      --mint: #f4f8f5;
+      --coral: #e8714a;
+      --coral-soft: #fde6dc;
+      --sun: #f2b33d;
+      --cream: #fff8ef;
+      --line: #dbe8e2;
+      --line-soft: #eaf2ee;
+      --paper: #ffffff;
+      --white: #ffffff;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       --serif: Georgia, "Times New Roman", serif;
-      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --shadow-sm: 0 1px 3px rgb(22 48 42 / 6%), 0 4px 12px rgb(22 48 42 / 4%);
+      --shadow-md: 0 2px 6px rgb(22 48 42 / 7%), 0 10px 24px rgb(22 48 42 / 8%);
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--mint);
       color: var(--ink);
-      font: 16px/1.65 var(--sans);
+      font: 16px/1.7 var(--sans);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     a { color: inherit; }
     button { font: inherit; }
-    .shell { width: min(100% - 48px, 1180px); margin-inline: auto; }
-    .scroll-progress {
-      position: fixed;
-      z-index: 20;
-      inset: 0 auto auto 0;
-      width: 100%;
-      height: 3px;
-      background: var(--aqua);
-      transform: scaleX(0);
-      transform-origin: left;
-      pointer-events: none;
-    }
+    img { max-width: 100%; display: block; }
+    .shell { width: min(100% - 40px, 1140px); margin-inline: auto; }
 
+    /* ── Header ── */
     .site-header {
-      position: sticky;
-      z-index: 10;
-      top: 0;
-      border-bottom: 1px solid rgb(224 231 236 / 80%);
-      background: rgb(247 249 250 / 92%);
-      backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgb(255 255 255 / 95%);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .nav-wrap {
+      min-height: 78px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      text-decoration: none; color: var(--ink);
+    }
     .brand-mark {
-      display: grid;
-      width: 40px;
-      aspect-ratio: 1;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--teal);
-      color: white;
-      box-shadow: 0 4px 12px rgb(36 92 104 / 12%);
+      display: grid; width: 40px; height: 40px; place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal-dark));
+      color: #fff;
+      transition: transform .2s;
     }
-    .brand-mark svg { width: 23px; }
-    .brand-name { font-size: .96rem; font-weight: 750; letter-spacing: -.025em; }
-    .brand-name small { display: block; color: var(--muted); font-size: .68rem; font-weight: 550; letter-spacing: .1em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 32px; }
-    .nav-links a { color: var(--ink-soft); font-size: .9rem; font-weight: 650; text-decoration: none; }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-cta, .button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 11px 20px;
-      border: 1px solid var(--teal);
-      border-radius: 999px;
-      background: var(--teal);
-      color: white;
-      font-size: .9rem;
-      font-weight: 700;
+    .brand:hover .brand-mark { transform: rotate(-6deg); }
+    .brand-mark svg { width: 20px; }
+    .brand-name {
+      font-size: .96rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em;
+    }
+    .brand-name small {
+      display: block; margin-top: 2px;
+      font-size: .66rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--teal);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: var(--ink-soft);
+      font-size: .88rem; font-weight: 600;
       text-decoration: none;
-      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      transition: color .2s;
     }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: var(--teal-dark); box-shadow: 0 8px 20px rgb(36 92 104 / 16%); }
-    .nav-cta svg, .button svg { width: 17px; height: 17px; }
-    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .nav-links a:hover { color: var(--teal); }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 82px 0 76px;
-      background: linear-gradient(135deg, #edf5f7 0%, #f7f9fa 63%, #e7f0f3 100%);
+    .nav-contact {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--teal) !important;
+      font-weight: 700 !important;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid var(--teal);
+      transition: color .2s, border-color .2s;
+    }
+    .nav-contact svg {
+      width: 13px; height: 13px;
+      transition: transform .25s;
+    }
+    .nav-contact:hover {
+      color: var(--teal-dark) !important;
+      border-color: var(--teal-dark);
+    }
+    .nav-contact:hover svg { transform: translateX(3px); }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 22px;
+      border: 1px solid var(--teal);
+      border-radius: var(--radius-sm);
+      background: var(--teal);
+      color: #fff;
+      font-size: .86rem; font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .button:hover {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgb(26 138 114 / 25%);
+    }
+    .button svg { width: 15px; height: 15px; }
+    .button-light {
+      background: var(--white);
+      border-color: var(--line);
       color: var(--ink);
     }
-    .hero::before {
-      position: absolute;
-      top: -190px;
-      right: -120px;
-      width: 620px;
-      height: 620px;
-      border: 1px solid rgb(52 123 137 / 12%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 54px rgb(52 123 137 / 4%), 0 0 0 108px rgb(52 123 137 / 2%);
-      content: "";
-      pointer-events: none;
+    .button-light:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      box-shadow: none;
     }
-    .hero::after {
-      position: absolute;
-      right: 46%;
-      bottom: -180px;
-      width: 360px;
-      height: 360px;
-      border: 1px solid rgb(52 123 137 / 7%);
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
     }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 70px; }
-    .hero-grid > div:first-child { animation: rise-in .7s both; }
-    .portrait-card { animation: rise-in .8s .12s both; }
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 76px 0 68px;
+      background:
+        radial-gradient(700px 400px at 90% 10%, rgb(216 240 231 / 70%) 0%, transparent 60%),
+        radial-gradient(500px 300px at 10% 90%, rgb(253 230 220 / 55%) 0%, transparent 60%),
+        linear-gradient(180deg, var(--white) 0%, var(--mint) 100%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 60px;
     }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 20px;
+      display: inline-block;
+      margin: 0 0 16px;
       color: var(--teal);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      font-size: .74rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
     }
-    .hero .eyebrow { color: var(--teal); }
-    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
     h1 {
-      max-width: 630px;
-      margin-bottom: 22px;
-      font: 400 clamp(3.2rem, 6.7vw, 5.7rem)/.99 var(--serif);
-      letter-spacing: -.065em;
+      margin: 0 0 22px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.9rem);
+      line-height: 1.05;
+      letter-spacing: -.025em;
     }
-    h1 em { color: var(--teal); font-weight: 400; }
-    .hero h1 em { color: var(--teal); }
-    .hero-copy { max-width: 510px; margin-bottom: 30px; color: var(--muted); font-size: 1.08rem; }
-    .hero .hero-copy { color: var(--muted); }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
-    .button-light { border-color: var(--line); background: transparent; color: var(--ink); }
-    .button-light:hover { background: white; }
-    .hero .button { border-color: var(--teal); background: var(--teal); color: white; }
-    .hero .button:hover { border-color: var(--teal-dark); background: var(--teal-dark); }
-    .hero .button-light { border-color: #cbd8e0; color: var(--ink); }
-    .hero .button-light:hover { background: white; }
-    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--muted); font-size: .82rem; }
-    .hero .hero-note { color: var(--muted); }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #62a0ab; box-shadow: 0 0 0 4px rgb(98 160 171 / 15%); }
+    h1 em { color: var(--teal-bright); font-style: italic; }
+    .hero-copy {
+      max-width: 480px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-note {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .hero-note strong { color: var(--teal-dark); font-weight: 700; }
+    .hero-note-sep { color: var(--line); }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal-bright);
+      box-shadow: 0 0 0 4px rgb(37 169 140 / 18%);
+    }
 
     .portrait-card {
       position: relative;
-      display: grid;
-      min-height: 450px;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      align-content: end;
-      border: 1px solid #d3e2e7;
-      border-radius: 24px;
-      background: var(--mint);
-      box-shadow: 0 22px 54px rgb(23 43 77 / 12%);
+      border-radius: var(--radius-lg);
+      background: var(--teal-soft);
+      box-shadow: var(--shadow-md);
     }
-    .portrait-column { min-width: 0; }
-    .portrait-art {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 77% 23%, rgb(255 255 255 / 70%) 0 9%, transparent 9.2%),
-        radial-gradient(circle at 18% 76%, rgb(199 228 232 / 45%) 0 14%, transparent 14.2%),
-        linear-gradient(145deg, #f1f7f8 0%, #dcebee 55%, #c8e0e5 100%);
+    .portrait-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 20%;
+      transition: transform .6s ease;
     }
-    .profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-    .portrait-art::before, .portrait-art::after {
-      position: absolute;
-      z-index: 0;
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
-      border: 1px solid rgb(52 123 137 / 18%);
-      content: "";
-    }
-    .portrait-art::before { top: 7%; left: -29%; }
-    .portrait-art::after { right: -31%; bottom: 3%; width: 330px; height: 330px; }
-    .movement-illustration { position: absolute; z-index: 1; inset: 4% 5% 13%; width: 90%; height: 83%; }
+    .portrait-card:hover img { transform: scale(1.03); }
     .portrait-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       margin-top: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      background: white;
-      box-shadow: 0 10px 24px rgb(23 43 77 / 8%);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
-    .portrait-caption strong { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 400; }
-    .portrait-caption span { color: var(--muted); font-size: .8rem; }
-    .caption-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--aqua); color: var(--teal-dark); }
-    .caption-icon svg { width: 21px; }
-    .quick-facts { padding: 25px 0; border-bottom: 1px solid var(--line); background: white; }
-    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .fact { display: flex; align-items: center; gap: 15px; padding: 5px 16px; }
-    .fact + .fact { border-left: 1px solid var(--line); }
-    .fact-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: #e6f0f3; color: var(--teal); }
-    .fact-icon svg { width: 21px; }
-    .fact strong { display: block; font-size: .88rem; }
-    .fact span { display: block; color: var(--muted); font-size: .78rem; }
-
-    .section { padding: 100px 0; }
-    .section-heading { max-width: 650px; margin-bottom: 42px; }
-    .section-heading .eyebrow { margin-bottom: 14px; }
-    h2 { margin-bottom: 14px; font: 400 clamp(2.4rem, 4vw, 3.65rem)/1.07 var(--serif); letter-spacing: -.05em; }
-    .section-heading > p:last-child { max-width: 560px; margin-bottom: 0; color: var(--muted); }
-    .care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .care-card { min-height: 310px; overflow: hidden; padding: 26px; border: 1px solid var(--line); border-top: 3px solid #83b3bd; border-radius: 19px; background: linear-gradient(160deg, #fff 62%, #f4f8fa); transition: transform .2s ease, box-shadow .2s ease; }
-    .care-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgb(23 43 77 / 10%); }
-    .care-illustration { height: 132px; margin: -26px -26px 20px; overflow: hidden; background: linear-gradient(135deg, #edf5f7, #dcebee); }
-    .care-illustration svg { display: block; width: 100%; height: 100%; }
-    .care-illustration-two { background: linear-gradient(135deg, #edf5f7, #d8e8ed); }
-    .care-illustration-three { background: linear-gradient(135deg, #f0f5f7, #dce9ee); }
-    .care-number { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 16px; border-radius: 13px; background: #e6f0f3; color: var(--teal); font: 1rem var(--serif); }
-    .care-card h3 { margin-bottom: 8px; font: 1.35rem var(--serif); font-weight: 400; }
-    .care-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
-
-    .about { background: #edf3f6; }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 88px; }
-    .about-art {
-      position: relative;
-      display: grid;
-      min-height: 360px;
+    .portrait-caption strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.08rem; font-weight: 400;
+    }
+    .portrait-caption span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .check-mark {
+      display: grid; width: 38px; height: 38px;
+      flex: 0 0 auto;
       place-items: center;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .check-mark svg { width: 18px; }
+
+    .experience-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--teal-tint);
+      color: var(--teal-dark);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      border: 1px solid var(--teal-soft);
+    }
+    .experience-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgb(37 169 140 / 18%);
+    }
+
+    /* ── Quick facts ── */
+    .quick-facts {
+      padding: 28px 0;
+      background: var(--white);
+      border-block: 1px solid var(--line);
+    }
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .fact { display: flex; align-items: flex-start; gap: 12px; }
+    .fact-icon {
+      display: grid; width: 40px; height: 40px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .fact:nth-child(2) .fact-icon { background: var(--coral-soft); color: var(--coral); }
+    .fact:nth-child(3) .fact-icon { background: #fdf0cf; color: #b8801a; }
+    .fact:nth-child(4) .fact-icon { background: #e0edf9; color: #3b78b5; }
+    .fact-icon svg { width: 19px; }
+    .fact strong { display: block; font-size: .86rem; }
+    .fact span { display: block; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+
+    /* ── Sections ── */
+    .section { padding: 88px 0; }
+    .section-heading { max-width: 640px; margin-bottom: 44px; }
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -.025em;
+    }
+    .section-heading > p:last-child {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    /* ── Care cards ── */
+    .care-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .care-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .care-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--teal-soft);
+    }
+    .care-card img {
+      width: 100%; aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+    .care-num {
+      display: inline-block;
+      color: var(--coral);
+      font-family: var(--serif);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .care-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.25rem; font-weight: 400;
+      letter-spacing: -.01em;
+    }
+    .care-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    /* ── Services ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: 26px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
       overflow: hidden;
-      border: 1px solid rgb(255 255 255 / 35%);
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 80% 16%, rgb(199 228 232 / 20%) 0 16%, transparent 16.2%),
-        linear-gradient(145deg, #376f84, #1d3858);
-      color: var(--aqua);
-      box-shadow: 0 20px 50px rgb(23 43 77 / 12%);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .about-art::before, .about-art::after { position: absolute; width: 280px; height: 280px; border: 1px solid rgb(199 228 232 / 28%); border-radius: 50%; content: ""; }
-    .about-art::before { transform: translate(-45px, 30px); }
-    .about-art::after { transform: translate(45px, -30px); }
-    .about-art svg { position: relative; z-index: 1; width: 94px; height: 94px; }
-    .about-copy h2 { max-width: 510px; }
-    .about-copy > p:not(.eyebrow) { color: var(--muted); }
-    .credential-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
-    .credential-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #d5e2e8; border-radius: 999px; background: rgb(255 255 255 / 72%); color: var(--ink-soft); font-size: .76rem; font-weight: 700; }
-    .credential-pill::before { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); content: ""; }
-    .about-signoff { display: flex; align-items: center; gap: 13px; margin-top: 27px; }
-    .signoff-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: var(--aqua); color: var(--teal-dark); font: 1.05rem var(--serif); }
-    .about-signoff strong { display: block; font-size: .85rem; }
-    .about-signoff span { display: block; color: var(--muted); font-size: .77rem; }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--teal-bright), var(--teal-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--teal-soft);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      display: grid; width: 44px; height: 44px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+    .service-card:nth-child(2) .service-icon { background: var(--coral-soft); color: var(--coral); }
+    .service-card:nth-child(3) .service-icon { background: #fdf0cf; color: #b8801a; }
+    .service-card:nth-child(5) .service-icon { background: #e0edf9; color: #3b78b5; }
+    .service-card:nth-child(6) .service-icon { background: #efe2f7; color: #7d4aa8; }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 400;
+      letter-spacing: -.01em;
+    }
+    .service-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: .9rem;
+      flex: 1;
+    }
+    .service-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--teal-tint);
+      color: var(--teal-dark);
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .service-card:nth-child(2) .service-tag { background: var(--coral-soft); color: #a4482a; }
+    .service-card:nth-child(3) .service-tag { background: #fdf0cf; color: #8c6213; }
+    .service-card:nth-child(5) .service-tag { background: #e0edf9; color: #2f5d8a; }
+    .service-card:nth-child(6) .service-tag { background: #efe2f7; color: #623a85; }
+    .service-tag::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
 
-    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .info-panel { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: white; }
-    .info-panel h3 { margin-bottom: 19px; font: 1.5rem var(--serif); font-weight: 400; }
-    .info-row { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+    /* ── Gallery ── */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .gallery-card {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: box-shadow .25s;
+    }
+    .gallery-card:hover { box-shadow: var(--shadow-sm); }
+    .gallery-card img {
+      width: 100%; aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.05); }
+    .gallery-card figcaption {
+      padding: 12px 16px;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+    }
+    .gallery-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      background: var(--teal-tint);
+      color: var(--ink-soft);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    .gallery-note svg {
+      flex: 0 0 auto;
+      margin-top: 2px;
+      color: var(--teal);
+    }
+    .gallery-note strong { color: var(--ink); }
+    .photo-credits {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.8;
+    }
+    .photo-credits a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+    /* ── About ── */
+    .about {
+      background: linear-gradient(180deg, var(--teal-soft) 0%, var(--teal-tint) 100%);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: .9fr 1.1fr;
+      align-items: center; gap: 60px;
+    }
+    .about-art {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .about-art img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 40%;
+    }
+    .about-copy > p { color: var(--ink-soft); max-width: 540px; }
+    .credentials {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 24px;
+    }
+    .credential {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink-soft);
+      font-size: .78rem; font-weight: 600;
+      line-height: 1.5;
+    }
+    .signoff {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 30px;
+    }
+    .signoff-mark {
+      display: grid; width: 44px; height: 44px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal-dark));
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+    .signoff strong { display: block; font-size: .88rem; }
+    .signoff span { display: block; color: var(--muted); font-size: .76rem; }
+
+    /* ── FAQ ── */
+    .faq-layout {
+      display: grid; grid-template-columns: .8fr 1.2fr;
+      gap: 60px; align-items: start;
+    }
+    .faq-layout .section-heading { margin-bottom: 0; position: sticky; top: 100px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      position: relative;
+      padding: 20px 48px 20px 0;
+      cursor: pointer;
+      list-style: none;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      transition: color .2s;
+    }
+    .faq-item summary:hover { color: var(--teal); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "";
+      position: absolute;
+      top: 50%; right: 4px;
+      width: 26px; height: 26px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: background .25s, border-color .25s;
+    }
+    .faq-item summary::before {
+      content: "+";
+      position: absolute;
+      top: 50%; right: 4px;
+      width: 26px; height: 26px;
+      line-height: 24px;
+      text-align: center;
+      color: var(--teal);
+      font-size: 1.05rem;
+      transform: translateY(-50%);
+      transition: transform .3s, color .25s;
+      z-index: 1;
+    }
+    .faq-item[open] summary::before {
+      content: "−";
+      color: #fff;
+    }
+    .faq-item[open] summary::after {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .faq-item p {
+      margin: -4px 48px 20px 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+    .faq-item p a { color: var(--teal-dark); text-underline-offset: 2px; }
+
+    /* ── Visit ── */
+    .visit-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+    }
+    .panel h3 {
+      margin: 0 0 22px;
+      font-family: var(--serif);
+      font-size: 1.35rem; font-weight: 400;
+      letter-spacing: -.01em;
+    }
+    .info-row {
+      display: flex; justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      font-size: .88rem;
+    }
     .info-row span:first-child { color: var(--muted); }
-    .info-row span:last-child { text-align: right; font-weight: 650; }
-    .contact-panel { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 100%; background: linear-gradient(145deg, #eef5f7, #e1edf1); }
-    .contact-panel p { max-width: 370px; color: var(--muted); }
-    .contact-list { margin: 5px 0 23px; }
-    .contact-list p { margin: 0 0 8px; color: var(--ink); font-size: .9rem; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .contact-actions .button-light { border-color: #cbd8e0; background: transparent; color: var(--ink); }
-    .contact-actions .button-light:hover { background: white; }
-
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    .notice { margin-top: 22px; padding: 17px 20px; border-left: 3px solid #62a0ab; border-radius: 0 12px 12px 0; background: #eef4f7; color: var(--ink-soft); font-size: .84rem; }
-    .notice strong { color: var(--ink); }
-    .site-footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
-    .footer-inner p { margin: 0; }
-    .footer-inner a { text-decoration: none; }
-    .footer-inner a:hover { color: var(--teal); }
-    :focus-visible { outline: 3px solid #347b89; outline-offset: 4px; }
-
-    @media (max-width: 900px) {
-      .hero-grid { gap: 38px; }
-      .portrait-card { min-height: 390px; }
-      .about-grid { gap: 45px; }
+    .info-row span:last-child { text-align: right; font-weight: 600; }
+    .contact-panel {
+      background: linear-gradient(135deg, var(--teal-soft) 0%, var(--teal-tint) 100%);
     }
-    @media (max-width: 700px) {
-      .shell { width: min(100% - 36px, 540px); }
-      .nav-wrap { min-height: 70px; }
-      .menu-toggle { display: inline-grid; width: 44px; height: 44px; place-items: center; }
-      .menu-toggle svg { width: 24px; height: 24px; }
+    .contact-panel p { color: var(--ink-soft); max-width: 340px; }
+    .contact-rows { margin: 18px 0 24px; }
+    .contact-rows p { margin: 0 0 9px; font-size: .9rem; }
+    .contact-rows a { color: var(--teal-dark); font-weight: 600; text-underline-offset: 2px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .whatsapp-button {
+      background: #1a8f52;
+      border-color: #1a8f52;
+    }
+    .whatsapp-button:hover {
+      background: #157a44;
+      border-color: #157a44;
+    }
+
+    .map-panel {
+      margin-top: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+    }
+    .map-heading {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .map-heading h3 {
+      margin: 0 0 3px;
+      font-family: var(--serif);
+      font-size: 1.25rem; font-weight: 400;
+    }
+    .map-heading p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .map-link {
+      flex: 0 0 auto;
+      color: var(--teal-dark);
+      font-size: .82rem; font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal);
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+    .map-link:hover { color: var(--teal); }
+    .map-frame {
+      display: block; width: 100%; height: 340px;
+      border: 0;
+      background: var(--teal-soft);
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--coral);
+      border-radius: 0 10px 10px 0;
+      background: var(--coral-soft);
+      color: #6b3a24;
+      font-size: .84rem;
+    }
+    .notice strong { color: #4a2818; }
+
+    /* ── Footer ── */
+    .site-footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-inner p { margin: 0; }
+
+    /* ── Floating contact ── */
+    .quick-actions {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      z-index: 60;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .quick-action {
+      display: grid; width: 46px; height: 46px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgb(26 138 114 / 30%);
+      transition: transform .2s, background .2s;
+    }
+    .quick-action:hover {
+      transform: translateY(-2px);
+      background: var(--teal-dark);
+    }
+    .quick-action.whatsapp-quick-action { background: #1a8f52; }
+    .quick-action.whatsapp-quick-action:hover { background: #157a44; }
+    .quick-action svg { width: 20px; height: 20px; }
+
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-grid { gap: 44px; }
+      .about-grid { gap: 44px; }
+      .faq-layout { gap: 44px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 32px, 560px); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-grid; }
       .nav-links {
         position: absolute;
-        top: calc(100% + 1px);
-        right: 0;
-        left: 0;
+        top: 100%; left: 0; right: 0;
         display: none;
+        flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 10px 18px 18px;
+        padding: 12px 16px 18px;
+        background: var(--white);
         border-bottom: 1px solid var(--line);
-        background: var(--paper);
+        box-shadow: 0 6px 16px rgb(22 48 42 / 8%);
       }
-      .nav-links.is-open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 12px 4px; }
-      .nav-links .nav-cta { margin-top: 8px; }
-      .hero { padding: 58px 0 55px; }
+      .nav-links.is-open { display: flex; }
+      .nav-links a {
+        padding: 14px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-links .nav-contact {
+        margin-top: 12px;
+        padding: 14px 4px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero { padding: 52px 0 52px; }
       .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-      h1 { font-size: clamp(3.2rem, 15vw, 5rem); }
-      .hero-copy { font-size: 1rem; }
-      .portrait-card { width: min(100% - 25px, 430px); min-height: 360px; justify-self: center; border-radius: 22px; }
-      .facts-grid { grid-template-columns: 1fr; gap: 13px; }
-      .fact { padding: 5px 0; }
-      .fact + .fact { border-top: 1px solid var(--line); border-left: 0; padding-top: 16px; }
-      .section { padding: 72px 0; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .portrait-card { max-width: 400px; margin-inline: auto; }
+
+      .facts-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .section { padding: 64px 0; }
       .care-grid { grid-template-columns: 1fr; }
-      .care-card { min-height: 0; }
-      .care-number { margin-bottom: 15px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
       .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 30px; }
-      .about-art { min-height: 260px; }
-      .contact-panel { min-height: 290px; }
+      .about-art { max-width: 400px; margin-inline: auto; }
+      .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+      .faq-layout .section-heading { position: static; }
+      .map-heading { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+      .map-frame { height: 280px; }
       .footer-inner { flex-direction: column; }
     }
-    @media (max-width: 420px) {
-      .shell { width: min(100% - 28px, 540px); }
-      .hero-actions { align-items: stretch; flex-direction: column; }
-      .hero-actions .button { width: 100%; }
-      .portrait-card { min-height: 320px; }
-      .info-panel { padding: 23px; }
+    @media (max-width: 440px) {
+      .shell { width: min(100% - 26px, 560px); }
+      .facts-grid { grid-template-columns: 1fr; }
+      .panel { padding: 22px; }
+      .quick-actions { right: 12px; bottom: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="shell nav-wrap">
       <a class="brand" href="#home" aria-label="Dr. Anjali Sagar Shinde home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </span>
         <span class="brand-name">Dr. Anjali Shinde<small>Physiotherapy</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
       <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#services">Services</a>
         <a href="#care">Physiotherapy</a>
-        <a href="#doctor">About your physiotherapist</a>
-        <a href="#visit">Visit us</a>
-        <a class="nav-cta" href="#contact">Get in touch
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a href="#doctor">About</a>
+        <a href="#visit">Visit</a>
+        <a class="nav-contact" href="#contact">
+          Get in touch
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero" id="home">
       <div class="shell hero-grid">
         <div>
@@ -384,26 +821,36 @@
           <p class="hero-copy">Physiotherapy focused on movement and function. Get in touch to discuss your goals and ask about an appointment with Dr. Anjali Sagar Shinde.</p>
           <div class="hero-actions">
             <a class="button" href="#contact">Enquire about an appointment
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="button button-light" href="#visit">Clinic details</a>
           </div>
-          <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Physiotherapy clinic in Manpada, Thane West</p>
+          <p class="hero-note">
+            <span class="dot" aria-hidden="true"></span>
+            Physiotherapy clinic in Manpada, Thane West
+            <span class="hero-note-sep" aria-hidden="true">·</span>
+            <strong>10+ years of practice</strong>
+          </p>
         </div>
-        <div class="portrait-column">
+        <div>
           <div class="portrait-card">
-            <div class="portrait-art">
-              <img class="profile-photo" src="./doctor_profile.jpg?v=3" alt="Portrait of Dr. Anjali Sagar Shinde">
-            </div>
+            <img class="profile-photo" src="./doctor_profile.jpg?v=3" alt="Portrait of Dr. Anjali Sagar Shinde">
           </div>
           <div class="portrait-caption">
-            <div><strong>Dr. Anjali Sagar Shinde</strong><span>B.PTH (MUHS) · M.PTH (MUHS)</span></div>
-            <span class="caption-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m7 12 3.2 3.2L17.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div>
+              <strong>Dr. Anjali Sagar Shinde</strong>
+              <span>B.PTH (MUHS) · M.PTH (MUHS)</span>
+            </div>
+            <span class="check-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
           </div>
+          <p class="experience-pill">10+ years of physiotherapy practice</p>
         </div>
       </div>
     </section>
 
+    <!-- Quick facts -->
     <section class="quick-facts" aria-label="What to expect">
       <div class="shell facts-grid">
         <div class="fact">
@@ -418,59 +865,98 @@
           <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></span>
           <div><strong>Clinic in Thane</strong><span>Chitalsar, Ghodbunder Road</span></div>
         </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>Home visits</strong><span>Physiotherapy visits by arrangement</span></div>
+        </div>
       </div>
     </section>
 
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">What we offer</p>
+          <h2>Physiotherapy services.</h2>
+          <p>Each session is planned around your needs. Contact the clinic to discuss which of these may be suitable for you.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-7 11-7 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h2l1-2 1.5 4 1-2H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Cardiovascular physiotherapy</h3>
+            <p>Specialist rehabilitation for heart and lung conditions, guided by Dr. Shinde’s M.P.Th. training in this area.</p>
+            <span class="service-tag">Specialist</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10l8-6 8 6v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Home visit physiotherapy</h3>
+            <p>Physiotherapy sessions at your home, arranged by appointment — useful when travel to the clinic is difficult.</p>
+            <span class="service-tag">By arrangement</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Movement and mobility</h3>
+            <p>Gentle guidance for walking, balance, and daily movement, tailored to your abilities and goals.</p>
+            <span class="service-tag">Movement</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-6 4 12 2-6h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Pain and stiffness support</h3>
+            <p>Discuss pain, stiffness, or discomfort affecting your day-to-day activities and how physiotherapy may help.</p>
+            <span class="service-tag">Support</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Post-surgery rehabilitation</h3>
+            <p>Structured physiotherapy following surgery, with progress reviewed over time as your recovery continues.</p>
+            <span class="service-tag">Recovery</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21s-7-4.5-7-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-7 11-7 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Ongoing guidance</h3>
+            <p>Check-ins to review how things are going and adjust next steps as your needs or goals change.</p>
+            <span class="service-tag">Follow-up</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care -->
     <section class="section" id="care">
       <div class="shell">
         <div class="section-heading">
           <p class="eyebrow">Your physiotherapy journey</p>
-          <h2>Move at your pace.<br>Progress with support.</h2>
+          <h2>Move at your pace. Progress with support.</h2>
           <p>Start with a conversation about your movement, daily activities, and goals. Then discuss appropriate physiotherapy next steps together.</p>
         </div>
         <div class="care-grid">
           <article class="care-card">
-            <div class="care-illustration" aria-hidden="true">
-              <svg viewBox="0 0 320 140" fill="none">
-                <circle cx="238" cy="52" r="44" fill="#D9E8ED"/>
-                <path d="M28 112h264" stroke="#9BB4BC" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="158" cy="35" r="14" fill="#347B89"/>
-                <path d="M146 54c8-7 18-7 26 0l11 36h-49l12-36Z" fill="#5F9DA8"/>
-                <path d="m148 60-25-16-15-20m61 37 25-18 17-22m-51 69-17 26m34-26 17 26" stroke="#347B89" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M105 34c-7 6-10 13-10 21m120-21c7 6 10 13 10 21" stroke="#6D9EA8" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="care-number">01</span>
+            <img src="./physio-movement.jpg" alt="Woman practising a floor exercise for movement and strength" loading="lazy">
+           
             <h3>Understand your movement</h3>
             <p>Talk through what you find difficult, how it affects daily activities, and what you hope to work toward.</p>
           </article>
           <article class="care-card">
-            <div class="care-illustration care-illustration-two" aria-hidden="true">
-              <svg viewBox="0 0 320 140" fill="none">
-                <circle cx="88" cy="49" r="35" fill="#D6E8EB"/>
-                <path d="M28 112h264" stroke="#9BB4BC" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="163" cy="32" r="14" fill="#347B89"/>
-                <path d="M151 51c8-7 18-7 26 0l10 36h-48l12-36Z" fill="#5B8E9C"/>
-                <path d="m153 57-28-15-20 1m68 14 22-24 23-10m-57 64-24 25m43-25 16 26" stroke="#347B89" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M212 25c7 5 11 11 13 19m-4-25 8 1-1 8" stroke="#6D9EA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="care-number">02</span>
+            <img src="./physio-consultation.jpg" alt="Healthcare professional checking a phone during a clinic visit" loading="lazy">
+            
             <h3>Explore physiotherapy options</h3>
             <p>Discuss suitable ways to work toward your movement and function goals.</p>
           </article>
           <article class="care-card">
-            <div class="care-illustration care-illustration-three" aria-hidden="true">
-              <svg viewBox="0 0 320 140" fill="none">
-                <circle cx="224" cy="43" r="39" fill="#DDECEF"/>
-                <path d="M28 112h264" stroke="#9BB4BC" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="157" cy="31" r="14" fill="#347B89"/>
-                <path d="M145 50c8-7 18-7 26 0l10 35h-47l11-35Z" fill="#5F9DA8"/>
-                <path d="m148 57-23 13-20-4m62-8 22 17 19-1m-56 11-27 21-4 8m40-29 23 19 14 10" stroke="#347B89" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M76 58h31m-21-9 10 9-10 9m123-20h29m-8-9 10 9-10 9" stroke="#6D9EA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="care-number">03</span>
+            <img src="./physio-rehab.jpg" alt="Person practising balance and strengthening exercises in a rehabilitation space" loading="lazy" decoding="async">
+           
             <h3>Review your progress</h3>
             <p>Check in on how things are going and discuss next steps as your needs change.</p>
           </article>
@@ -478,60 +964,156 @@
       </div>
     </section>
 
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Physiotherapy in pictures</p>
+          <h2>Movement, support, progress.</h2>
+          <p>Illustrative photos of physiotherapy and rehabilitation. Your care plan is always discussed around your own goals.</p>
+        </div>
+
+        <p class="gallery-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="16" height="16">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 8h.01M11 12h1v5h1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span><strong>A note about these photos:</strong> These are illustrative stock photos, not real images of the clinic or of Dr. Shinde. Real clinic photos will be added soon.</span>
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="./physio-hand-stretch.jpg" alt="Person stretching wrist and fingers on a tabletop" loading="lazy" decoding="async">
+            <figcaption>Hand and wrist movement</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./physio-back-mobility.jpg" alt="Woman performing a gentle spinal mobility stretch" loading="lazy" decoding="async">
+            <figcaption>Back mobility and stretching</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./physio-child-therapy.jpg" alt="A child receiving physiotherapy from a therapist" loading="lazy" decoding="async">
+            <figcaption>Physiotherapy for children</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="./physio-senior-mobility.jpg" alt="Older woman practising a gentle home exercise" loading="lazy" decoding="async">
+            <figcaption>Movement at every age</figcaption>
+          </figure>
+        </div>
+        <p class="photo-credits">
+          Photo credits: Hand and wrist stretch by <a href="https://commons.wikimedia.org/wiki/File:Carpal_tunnel_hand_stretch.JPG" target="_blank" rel="noopener noreferrer">Trubio1286</a> (CC BY-SA 3.0); back mobility by <a href="https://commons.wikimedia.org/wiki/User:Shixart1985" target="_blank" rel="noopener noreferrer">Shixart1985</a> (CC BY 2.0); child patient photo by <a href="https://commons.wikimedia.org/wiki/File:Child_receiving_physical_therapy_treatment_for_back_pain_in_a_comfortable_clinic_setting_during_the_day.jpg" target="_blank" rel="noopener noreferrer">Shixart1985</a> (CC BY 2.0); senior exercise by <a href="https://commons.wikimedia.org/wiki/File:Senior_woman_practicing_home_exercise_near_window._(51532578326).jpg" target="_blank" rel="noopener noreferrer">Nenad Stojkovic</a> (CC BY 2.0). See <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> and <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> licenses.
+        </p>
+      </div>
+    </section>
+
+    <!-- About -->
     <section class="section about" id="doctor">
       <div class="shell about-grid">
-        <div class="about-art" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="21" r="7" stroke="currentColor" stroke-width="4"/><path d="M50 30v22m0-14L32 49m18-11 19 8M50 52 37 78m13-26 16 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="about-art">
+          <img src="./physio-assessment.jpg" alt="Physiotherapist guiding a patient through a gentle leg movement" loading="lazy" decoding="async">
         </div>
         <div class="about-copy">
           <p class="eyebrow">Your physiotherapist</p>
           <h2>Physiotherapy with your goals in focus.</h2>
-          <p>Dr. Anjali Sagar Shinde is a physiotherapist with B.PTH (MUHS) and M.PTH (MUHS) qualifications. Registration No. 2015/05/PT/003958.</p>
-          <p>Physiotherapy is a partnership. Talk through what matters to you, understand your options, and discuss a plan for your movement goals.</p>
-          <div class="credential-list" aria-label="Qualifications and registration">
-            <span class="credential-pill">B.PTH (MUHS)</span>
-            <span class="credential-pill">M.PTH (MUHS)</span>
-            <span class="credential-pill">Reg. No. 2015/05/PT/003958</span>
+          <p>Dr. Anjali Sagar Shinde is a physiotherapist with B.P.Th. and M.P.Th. qualifications in Cardiovascular Physiotherapy. Registration No. 2015/05/PT/003958.</p>
+          <p>Her postgraduate training focused on cardiovascular physiotherapy. Contact the clinic to ask about appointment availability, share your goals, and discuss whether a clinic visit or an arranged home visit may suit you.</p>
+          <div class="credentials">
+            <span class="credential">B.P.Th. · Sanchiti Institute College of Physiotherapy, Shivajinagar, Pune</span>
+            <span class="credential">M.P.Th. (Cardiovascular) · Seth G.S. Medical College and KEM Hospital, Lower Parel, Mumbai</span>
+            <span class="credential">Reg. No. 2015/05/PT/003958</span>
           </div>
-          <div class="about-signoff">
+          <div class="signoff">
             <span class="signoff-mark" aria-hidden="true">Dr</span>
-            <div><strong>Dr. Anjali Sagar Shinde</strong><span>Physiotherapist · B.PTH (MUHS), M.PTH (MUHS)</span></div>
+            <div>
+              <strong>Dr. Anjali Sagar Shinde</strong>
+              <span>Physiotherapist · B.PTH (MUHS), M.PTH (MUHS)</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="section" id="questions">
+      <div class="shell faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Before your visit</p>
+          <h2>A few helpful answers.</h2>
+          <p>For anything more specific, call or email the clinic to check what is appropriate for your situation.</p>
+        </div>
+        <div class="faq-list" aria-label="Frequently asked questions">
+          <details class="faq-item" open>
+            <summary>How do I arrange an appointment?</summary>
+            <p>Call <a href="tel:7715886757">7715886757</a> or email <a href="mailto:shinde.anjali10aug@gmail.com">shinde.anjali10aug@gmail.com</a> to enquire about availability and confirm your visit.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What should I bring to the clinic?</summary>
+            <p>Bring any relevant reports or prescriptions you already have, along with comfortable clothing that allows easy movement.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I arrange a physiotherapy home visit?</summary>
+            <p>Yes. Home visits with Dr. Anjali Sagar Shinde can be arranged. Call the clinic to confirm your area and appointment availability.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I ask about my condition before visiting?</summary>
+            <p>Yes. Contact the clinic to discuss your general situation and whether an appointment would be suitable. Please do not share sensitive medical details through a public form.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where is the clinic located?</summary>
+            <p>The clinic is at Chitalsar, Veer Savarkar Chowk, Ghodbunder Road, Manpada, Thane West - 400607. Calling ahead is recommended to confirm hours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
     <section class="section" id="visit">
       <div class="shell">
         <div class="section-heading">
           <p class="eyebrow">Your visit</p>
           <h2>Plan your physiotherapy visit.</h2>
-          <p>Contact the clinic to enquire about an appointment and confirm opening hours before you visit.</p>
+          <p>Enquire about a clinic appointment or a physiotherapy home visit. Call ahead to confirm availability and opening hours.</p>
         </div>
         <div class="visit-grid">
-          <section class="info-panel" aria-labelledby="hours-heading">
+          <section class="panel" aria-labelledby="hours-heading">
             <h3 id="hours-heading">Clinic information</h3>
             <div class="info-row"><span>Address</span><span>Chitalsar, Veer Savarkar Chowk,<br>Ghodbunder Road, Manpada,<br>Thane (W) - 400607</span></div>
             <div class="info-row"><span>Opening hours</span><span>Please call to confirm</span></div>
             <div class="info-row"><span>Appointments</span><span>Call or email to enquire</span></div>
+            <div class="info-row"><span>Home visits</span><span>Available by arrangement</span></div>
             <div class="info-row"><span>Getting here</span><span>Near Veer Savarkar Chowk, Chitalsar</span></div>
           </section>
-          <section class="info-panel contact-panel" id="contact" aria-labelledby="contact-heading">
-            <div>
-              <h3 id="contact-heading">Ready to get in touch?</h3>
-              <p>Call or email to ask about physiotherapy appointments and clinic information.</p>
-              <div class="contact-list">
-                <p><strong>Phone:</strong> <a href="tel:7715886757">7715886757</a></p>
-                <p><strong>Email:</strong> <a href="mailto:shinde.anjali10aug@gmail.com">shinde.anjali10aug@gmail.com</a></p>
-                <p><strong>Registration:</strong> 2015/05/PT/003958</p>
-              </div>
+          <section class="panel contact-panel" id="contact" aria-labelledby="contact-heading">
+            <h3 id="contact-heading">Ready to get in touch?</h3>
+            <p>Call or email to ask about clinic appointments or arrange a physiotherapy home visit.</p>
+            <div class="contact-rows">
+              <p><strong>Phone:</strong> <a href="tel:7715886757">7715886757</a></p>
+              <p><strong>Email:</strong> <a href="mailto:shinde.anjali10aug@gmail.com">shinde.anjali10aug@gmail.com</a></p>
+              <p><strong>Registration:</strong> 2015/05/PT/003958</p>
             </div>
             <div class="contact-actions">
               <a class="button" href="tel:7715886757">Call clinic</a>
               <a class="button button-light" href="mailto:shinde.anjali10aug@gmail.com">Email clinic</a>
+              <a class="button whatsapp-button" href="https://wa.me/917715886757?text=Hello%20Dr.%20Anjali%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </section>
         </div>
+        <section class="map-panel" aria-labelledby="map-heading">
+          <div class="map-heading">
+            <div>
+              <h3 id="map-heading">Find the clinic</h3>
+              <p>Chitalsar, Veer Savarkar Chowk, Ghodbunder Road, Manpada, Thane West</p>
+            </div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chitalsar%2C%20Veer%20Savarkar%20Chowk%2C%20Ghodbunder%20Road%2C%20Manpada%2C%20Thane%20West%20400607" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Map of the Chitalsar and Manpada area in Thane West"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=72.9613%2C19.2214%2C72.9913%2C19.2414&amp;layer=mapnik"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </section>
         <p class="notice"><strong>A note about urgent care:</strong> Please do not send private medical information through this page. For urgent or emergency care, contact your local emergency service.</p>
       </div>
     </section>
@@ -544,20 +1126,21 @@
     </div>
   </footer>
 
+  <div class="quick-actions" aria-label="Quick contact">
+    <a class="quick-action" href="tel:7715886757" aria-label="Call Dr. Anjali Shinde">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.2 3H5.7A2.7 2.7 0 0 0 3 5.7C3 14.1 9.9 21 18.3 21a2.7 2.7 0 0 0 2.7-2.7v-2.5l-4.2-1.2-1.2 2.1a13 13 0 0 1-8.1-8.1l2.1-1.2L8.2 3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="quick-action whatsapp-quick-action" href="https://wa.me/917715886757?text=Hello%20Dr.%20Anjali%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" aria-label="Chat with Dr. Anjali Shinde on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4.1A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.4.7c.3.1.4.2.4.4 0 .3-.1.9-.6 1.3-.4.4-1 .6-1.6.5-1-.2-2.1-.7-3.2-1.7-1.2-1.1-1.8-2.4-2-3.3-.2-.8.1-1.5.6-1.9Z" fill="currentColor"/></svg>
+    </a>
+    <a class="quick-action" href="mailto:shinde.anjali10aug@gmail.com" aria-label="Email Dr. Anjali Shinde">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
   <script>
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#primary-navigation");
-    const scrollProgress = document.querySelector(".scroll-progress");
-
-    const updateScrollProgress = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-      scrollProgress.style.transform = `scaleX(${progress})`;
-    };
-
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
-    updateScrollProgress();
 
     menuButton.addEventListener("click", () => {
       const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -575,22 +1158,6 @@
     });
 
     document.querySelector("#current-year").textContent = new Date().getFullYear();
-
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".care-card, .about-art, .about-copy, .info-panel, .notice").forEach((element) => {
-        element.classList.add("reveal");
-        revealObserver.observe(element);
-      });
-    }
   </script>
 </body>
 </html>
